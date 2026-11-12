@@ -1,0 +1,6 @@
+Model,CV_RMSE,Best_Params
+Random Forest,0.978210497119683,"{'reg__max_depth': None, 'reg__max_features': 0.3, 'reg__min_samples_leaf': 1, 'reg__n_estimators': 300}"
+Gradient Boosting,0.9990728484899046,"{'reg__learning_rate': 0.1, 'reg__max_depth': 4, 'reg__n_estimators': 200, 'reg__subsample': 1.0}"
+Lasso,1.110757496740174,{'reg__alpha': 0.01}
+Ridge,1.1504639861018462,{'reg__alpha': 100}
+Decision Tree,1.1990638200555572,"{'reg__max_depth': 5, 'reg__min_samples_leaf': 5}"

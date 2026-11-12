@@ -1,0 +1,91 @@
+{
+ "metrics": {
+  "rmse": 0.9901297956405269,
+  "mae": 0.7419017927218412,
+  "r2": 0.6821543415352257,
+  "n_train": 21981,
+  "n_test": 4133
+ },
+ "n_chemicals": 1905,
+ "n_fp_bits": 140,
+ "durations": [
+  24,
+  48,
+  72,
+  96
+ ],
+ "categorical_options": {
+  "test_exposure_type": [
+   "F",
+   "NR",
+   "R",
+   "S"
+  ],
+  "result_conc1_type": [
+   "A",
+   "F",
+   "T"
+  ],
+  "test_media_type": [
+   "FW",
+   "SW"
+  ]
+ },
+ "categorical_defaults": {
+  "test_exposure_type": "S",
+  "result_conc1_type": "A",
+  "test_media_type": "FW"
+ },
+ "species_in_test": [
+  "Oncorhynchus mykiss",
+  "Pimephales promelas",
+  "Lepomis macrochirus",
+  "Cyprinus carpio",
+  "Ictalurus punctatus",
+  "Oryzias latipes",
+  "Cyprinodon variegatus",
+  "Poecilia reticulata",
+  "Channa punctata",
+  "Oreochromis mossambicus",
+  "Danio rerio",
+  "Gambusia affinis",
+  "Carassius auratus",
+  "Oreochromis niloticus",
+  "Menidia menidia",
+  "Oncorhynchus kisutch",
+  "Morone saxatilis",
+  "Salvelinus namaycush",
+  "Ctenopharyngodon idella",
+  "Anguilla anguilla",
+  "Fundulus heteroclitus",
+  "Jordanella floridae",
+  "Mugil cephalus",
+  "Oncorhynchus tshawytscha",
+  "Leuresthes tenuis",
+  "Micropterus salmoides",
+  "Gasterosteus aculeatus",
+  "Ameiurus melas",
+  "Anguilla japonica",
+  "Menidia beryllina",
+  "Sander vitreus",
+  "Lepomis cyanellus",
+  "Clarias gariepinus",
+  "Hypophthalmichthys molitrix",
+  "Oncorhynchus nerka",
+  "Salmo salar",
+  "Carassius carassius",
+  "Notopterus notopterus",
+  "Mugil curema",
+  "Gila elegans"
+ ],
+ "target_range": [
+  -11.134157975239845,
+  0.1206812008947747
+ ],
+ "adore_match": {
+  "threshold": -5.43,
+  "agreement": 0.9774067549973194,
+  "n": 26114,
+  "share_toxic": 0.41701769165964614
+ }
+}

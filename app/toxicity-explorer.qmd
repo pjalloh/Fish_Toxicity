@@ -1,0 +1,75 @@
+---
+title: "Is it toxic to fish?"
+subtitle: "Pick a chemical. A model trained on lab tests makes the call, in your browser."
+format:
+  html:
+    theme: none
+    css: toxicity-app.css
+    toc: false
+    title-block-style: none
+    page-layout: full
+    embed-resources: false
+    include-in-header:
+      - text: |
+          <script src="https://cdn.jsdelivr.net/pyodide/v0.28.3/full/pyodide.js"></script>
+    include-after-body:
+      - text: |
+          <script src="toxicity-app.js"></script>
+resources:
+  - data
+  - toxicity-app.js
+---
+
+```{=html}
+<article class="page">
+  <header class="hero">
+    <div class="label">INTERACTIVE MODEL DEMO / FISH ACUTE TOXICITY</div>
+    <h1>Is it toxic to fish?</h1>
+    <p>Pick a chemical. A model trained on lab tests makes the call, in your browser.</p>
+    <div class="meta">ADORE t-F2F mortality benchmark · gradient-boosted trees · Python via Pyodide</div>
+  </header>
+
+  <main class="content">
+    <section>
+      <h2>The question</h2>
+      <p>Testing a chemical on live fish is slow, costly and kills animals. If a model can estimate the lethal concentration from a chemical's structure and the test set-up, some of those tests can be prioritised or avoided.</p>
+    </section>
+    <section>
+      <h2>What the model predicts</h2>
+      <p>The LC50 on ADORE's own target scale, <code>result_conc1_mean_mol_log</code> = log₁₀ of the lethal concentration in mol/L. <strong>Lower means more toxic</strong> — it takes less of the chemical to kill. You set the threshold; anything at or below it is called toxic.</p>
+    </section>
+    <section>
+      <h2>What it looks at</h2>
+      <p>Molar mass, water solubility, melting point, logP and 140 MACCS structural fingerprint bits for the chemical, plus four test conditions: duration, exposure type, concentration basis and fresh or salt water.</p>
+    </section>
+    <section class="highlight">
+      <h2>What it does not look at</h2>
+      <p>Species. Every fish gets the same prediction for a given chemical and set-up, although sensitivity really does differ between species. Only chemicals already in the dataset can be chosen, because fingerprints cannot be computed in the browser.</p>
+    </section>
+  </main>
+
+  <div class="extension">
+    <div id="tox-app">
+      <section class="panel"><p class="muted">Loading the model…</p></section>
+    </div>
+
+    <section class="panel">
+      <div class="label">READ THIS BEFORE TRUSTING A CALL</div>
+      <h2>Limits</h2>
+      <p class="muted">On held-out tests the model explains about 68% of the variance in log LC50 and is off by 0.74 log units on average, which is roughly a factor of 5.5 in concentration. A verdict within that distance of the cut-off is flagged as too close to call. This is a course project for exploring a model, not a regulatory classification or a safety assessment.</p>
+      <details class="notes">
+        <summary>Sources &amp; method</summary>
+        <p class="muted"><strong>Data.</strong> ADORE benchmark — Schür, Gasser, Perez-Cruz, Schirmer &amp; Baity-Jesi (2023), <em>Scientific Data</em> 10:718 — fish-to-fish mortality challenge (t-F2F). The paper sets the naming: challenges on all data start with "a", "those within a taxonomic group start with 't'", and those on a single species start with "s". So t-F2F is fish-to-fish across the whole group: 26,114 data points, 140 species. <code>split_occurrence</code> is the paper's split by occurrence of chemical compounds — compounds are sorted by how many experiments they have, then "the first five compounds are put into the training set and the sixth is put into the test set", giving 83:17 and five CV folds.</p>
+        <p class="muted"><strong>Why a molar target.</strong> ADORE offers both scales and explains the trade-off: mass-based units are "easier to correlate to environmental concentrations, while the latter is more biologically informative, assuming that a molecule is the entity that induces the biological response on a molecular level". Gasser et al. (2024) predict both. This page predicts the molar one, <code>result_conc1_mean_mol_log</code>, and lets you put the threshold on either scale.</p>
+        <p class="muted"><strong>Where the thresholds come from.</strong> ADORE's own bands are mass-based. Lou, Cai, Un &amp; Siu (2025), <em>ACS Omega</em> 10:37549, describe them: five classes at (−∞, 0.1), (0.1, 1), (1, 10), (10, 100) and (100, +∞) mg/L, where "compounds falling within the ranges (−∞, 10⁻¹) and (10⁻¹, 10⁰) are considered more toxic" and the rest "less toxic". That 1 mg/L split is exactly ADORE's <code>result_conc1_mean_binary</code> column — a rule this page verified against all 26,114 rows. On the molar scale no single number can match it, because molar mass ranges from 41 to 578 g/mol here, so 1 mg/L falls anywhere between −4.61 and −5.76 log₁₀ mol/L. The molar default of −5.43 is the single threshold that agrees with ADORE's label most often: 97.7%.</p>
+        <p class="muted"><strong>Direction.</strong> Lower is more toxic. <code>result_conc1_mean_mol_log</code> is the concentration that kills, so a small number means a small dose suffices. In the data the toxic class has a median of −6.57 against −4.22 for the non-toxic class, and the correlation between the value and the toxic label is −0.80.</p>
+        <p class="muted"><strong>A warning from ADORE, worth repeating.</strong> Among its modelling recommendations: do not use "features that are proxies for the target response (mode of action, labels of the Globally Harmonized System of Classification and Labelling of Chemicals (GHS) system or other hazard classifications, etc.)". <code>result_conc1_mean_binary</code> is exactly that — derived from the target. It is used here only as a label to check thresholds against, never as a model input.</p>
+        <p class="muted"><strong>Model.</strong> scikit-learn GradientBoostingRegressor (200 trees, depth 4, learning rate 0.1), the best gradient-boosting setting from the grid search in <code>src/t-f2f.ipynb</code>. The feature set follows Gasser et al. (2024), who use the same four experimental features (duration, media type, exposure type, concentration type), the same four chemical properties (molar mass, water solubility, melting point, logP) and the same MACCS filter at "a standard deviation threshold of 0.1". Trained offline by <code>app/export_model.py</code>, exported as plain numbers and re-evaluated here in NumPy; the export is checked against scikit-learn to within 1e-6. The model-comparison and species-error tables above are the notebook's own saved CSVs.</p>
+        <p class="muted"><strong>For comparison.</strong> Lou et al. (2025) treat this as classification rather than regression and report AUC around 0.97–0.99 with F1 around 0.88–0.95 on the single-species fish sets (F2F-1/2/3) using XGBoost and a DNN — a different and easier task than the cross-species t-F2F split used here, but the closest published benchmark for a toxic / not-toxic call on this data.</p>
+      </details>
+    </section>
+  </div>
+
+  <footer class="sources">Basis: ADORE dataset (t-F2F mortality), scikit-learn, Pyodide. Predictions are estimates from a statistical model.</footer>
+</article>
+```
