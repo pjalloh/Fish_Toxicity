@@ -113,9 +113,13 @@ Kept in `~/FishToxicity/`:
   Advances*. Same group, regression on fish acute mortality. This is the pipeline
   `src/t-f2f.ipynb` follows: the same four experimental features, the same four
   chemical properties, and the MACCS informative-bit filter at a standard
-  deviation threshold of 0.1.
+  deviation threshold of 0.1. It is also the benchmark for this
+  model: Gasser reports "the RMSE varies around 1.0 and R2 around 0.6" across
+  models, with a best micro-averaged test RMSE of 0.927 (XGBoost on MACCS). The
+  model shipped here gets RMSE 0.990 / R2 0.682 on the same challenge.
 - **`ao5c03753.pdf`** — Lou, Cai, Un & Siu (2025), *ACS Omega* 10:37549. Treats
-  ADORE as a **classification** problem and documents the mg/L bands. Reports AUC
-  ~0.97-0.99 and F1 ~0.88-0.95 on the single-species fish sets (F2F-1/2/3) with
-  XGBoost and a DNN — an easier task than the cross-species t-F2F split, but the
-  closest published benchmark for a toxic / not-toxic call on this data.
+  ADORE as a **classification** problem and documents the mg/L bands. On the
+  single-species fish sets (F2F-1/2/3) it reports AUC 0.968-0.992 and F1
+  0.871-0.951 across XGBoost, a DNN and graph networks, with a graph
+  convolutional network best overall. Different task, different splits, so not
+  comparable to the RMSE here.
