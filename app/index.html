@@ -4,44 +4,63 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fish Toxicity Explorer</title>
+<meta name="description" content="Pick a chemical. A model trained on lab tests calls it toxic or not toxic to fish, in your browser, with its error shown.">
+<meta name="theme-color" content="#0a4f8a">
+<link rel="preload" href="fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="toxicity-app.css">
 </head>
 <body>
-<article class="page">
+<div class="tox-page">
   <header class="hero">
-    <div class="label">INTERACTIVE MODEL DEMO / FISH ACUTE TOXICITY</div>
-    <h1>Is it toxic to fish?</h1>
-    <p>Pick a chemical. A model trained on lab tests makes the call, in your browser.</p>
-    <div class="meta">ADORE t-F2F mortality benchmark · gradient-boosted trees · Python via Pyodide</div>
+    <div class="hero-inner">
+      <div>
+        <h1>Is it toxic to fish?</h1>
+        <p>Pick a chemical. A model trained on lab tests makes the call, in your browser.</p>
+        <p class="meta">ADORE t-F2F mortality benchmark · gradient-boosted trees · Python via Pyodide</p>
+      </div>
+      <p class="status" id="tox-status" role="status" data-state="loading">Loading the model…</p>
+    </div>
   </header>
 
-  <main class="content">
-    <section>
-      <h2>The question</h2>
-      <p>Testing a chemical on live fish is slow, costly and kills animals. If a model can estimate the lethal concentration from a chemical's structure and the test set-up, some of those tests can be prioritised or avoided.</p>
-    </section>
-    <section>
-      <h2>What the model predicts</h2>
-      <p>The LC50 on ADORE's own target scale, <code>result_conc1_mean_mol_log</code> = log₁₀ of the lethal concentration in mol/L. <strong>Lower means more toxic</strong> — it takes less of the chemical to kill. You set the threshold; anything at or below it is called toxic.</p>
-    </section>
-    <section>
-      <h2>What it looks at</h2>
-      <p>Molar mass, water solubility, melting point, logP and 140 MACCS structural fingerprint bits for the chemical, plus four test conditions: duration, exposure type, concentration basis and fresh or salt water.</p>
-    </section>
-    <section class="highlight">
-      <h2>What it does not look at</h2>
-      <p>Species. Every fish gets the same prediction for a given chemical and set-up, although sensitivity really does differ between species. Only chemicals already in the dataset can be chosen, because fingerprints cannot be computed in the browser.</p>
-    </section>
-  </main>
+  <nav class="tox-nav" aria-label="Sections">
+    <ol>
+      <li><a href="#tox-panel"><b>a</b>Try the model</a></li>
+      <li><a href="#tox-accuracy"><b>b</b>How often is the call right?</a></li>
+      <li data-needs-notebook><a href="#tox-models"><b>c</b>Why this model</a></li>
+      <li data-needs-notebook><a href="#tox-species"><b>d</b>Where it fails</a></li>
+      <li><a href="#tox-library"><b>e</b>Screen the whole library</a></li>
+      <li><a href="#primer">How the model works</a></li>
+      <li><a href="#limits">Limits &amp; sources</a></li>
+    </ol>
+  </nav>
 
-  <div class="extension">
+  <main class="workspace">
     <div id="tox-app">
       <section class="panel"><p class="muted">Loading the model…</p></section>
     </div>
 
-    <section class="panel">
-      <div class="label">READ THIS BEFORE TRUSTING A CALL</div>
-      <h2>Limits</h2>
+    <section class="primer" id="primer" aria-labelledby="primer-title">
+      <h2 id="primer-title">How the model works</h2>
+      <section>
+        <h3>The question</h3>
+        <p>Testing a chemical on live fish is slow, costly and kills animals. If a model can estimate the lethal concentration from a chemical's structure and the test set-up, some of those tests can be prioritised or avoided.</p>
+      </section>
+      <section>
+        <h3>What the model predicts</h3>
+        <p>The LC50 on ADORE's own target scale, <code>result_conc1_mean_mol_log</code> = log₁₀ of the lethal concentration in mol/L. <strong>Lower means more toxic</strong> — it takes less of the chemical to kill. You set the threshold; anything at or below it is called toxic.</p>
+      </section>
+      <section>
+        <h3>What it looks at</h3>
+        <p>Molar mass, water solubility, melting point, logP and 140 MACCS structural fingerprint bits for the chemical, plus four test conditions: duration, exposure type, concentration basis and fresh or salt water.</p>
+      </section>
+      <section class="highlight">
+        <h3>What it does not look at</h3>
+        <p>Species. Every fish gets the same prediction for a given chemical and set-up, although sensitivity really does differ between species. Only chemicals already in the dataset can be chosen, because fingerprints cannot be computed in the browser.</p>
+      </section>
+    </section>
+
+    <section class="panel limits" id="limits">
+      <h2>Limits: read this before trusting a call</h2>
       <p class="muted">On held-out tests the model explains about 68% of the variance in log LC50 and is off by 0.74 log units on average, which is roughly a factor of 5.5 in concentration. A verdict within that distance of the cut-off is flagged as too close to call. This is a course project for exploring a model, not a regulatory classification or a safety assessment.</p>
       <details class="notes">
         <summary>Sources &amp; method</summary>
@@ -54,10 +73,10 @@
         <p class="muted"><strong>For comparison.</strong> Gasser et al. (2024) run this same t-F2F challenge as regression and report that across models and molecular representations "the RMSE varies around 1.0 and R2 around 0.6", with the best micro-averaged test performance from an XGBoost model on MACCS features at RMSE 0.927. This page's model, at RMSE 0.990 and R² 0.682, sits inside that published range and a little behind their best — which is the expected place for the notebook's pipeline, since it follows theirs. Lou et al. (2025) instead treat ADORE as classification: on the single-species fish test sets (F2F-1/2/3) they report AUC between 0.968 and 0.992 and F1 between 0.871 and 0.951 across XGBoost, a DNN and graph networks, with a graph convolutional network best overall. That is a different task on different splits, so AUC and F1 there are not comparable to RMSE here.</p>
       </details>
     </section>
-  </div>
+  </main>
 
   <footer class="sources">Basis: ADORE dataset (t-F2F mortality), scikit-learn, Pyodide. Predictions are estimates from a statistical model.</footer>
-</article>
+</div>
 
 <script src="https://cdn.jsdelivr.net/pyodide/v0.28.3/full/pyodide.js"></script>
 <script src="toxicity-app.js"></script>

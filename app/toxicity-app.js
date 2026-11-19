@@ -226,6 +226,7 @@ class Predictor:
                 "mg": float(mg[j]),
                 "log": float(preds[j]),
                 "toxic": bool(toxic[j]),
+                "borderline": bool(abs(limits[j] - preds[j]) < mae),
                 "selected": bool(j == i),
             }
             for j in order[:15]
@@ -240,6 +241,7 @@ class Predictor:
                     "log": p,
                     "mg": float(self.to_mg_per_l(p, self.mw[i])),
                     "toxic": bool(p <= limits[i]),
+                    "borderline": bool(abs(limits[i] - p) < mae),
                 }
             )
 
@@ -309,6 +311,16 @@ const fmtMg = (v) => {
 };
 
 const pct = (v) => (v == null ? "—" : (v * 100).toFixed(1) + "%");
+
+// Table call pill. A call inside the model's average error keeps its word but is
+// stamped as too close to call, matching the main verdict.
+const callPill = (r) =>
+  el(
+    "span",
+    { class: "pill " + (r.borderline ? "borderline" : r.toxic ? "toxic" : "safe") },
+    r.toxic ? "Toxic" : "Not toxic",
+    r.borderline ? el("span", { class: "pill-note" }, " · too close") : null
+  );
 
 function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
@@ -468,16 +480,24 @@ function buildUI(mount, meta) {
           ["0.0001", "0.01", "1", "100", "10 000 mg/L"].map((t) => el("span", {}, t))
         ),
         el(
+          "div",
+          { class: "scale-dir", "aria-hidden": "true" },
+          el("span", {}, "← more toxic"),
+          el("span", {}, "less toxic →")
+        ),
+        el(
           "small",
           {},
-          "Predicted LC50 on a log scale: left is lethal at tiny doses, right is comparatively harmless."
+          "Predicted LC50 on a log scale: left is lethal at tiny doses, right is comparatively harmless. " +
+            "The dot is the prediction; the bar spans the model's average error either side of it " +
+            `(±${meta.metrics.mae.toFixed(2)} log units). When the bar crosses the dashed threshold, the call is too close to call.`
         )
       ),
       el("div", { id: "tox-detail" })
     ),
     el(
       "section",
-      { class: "panel" },
+      { class: "panel", id: "tox-accuracy" },
       el("div", { class: "label" }, "HOW OFTEN IS THE CALL RIGHT?"),
       el("h2", {}, "Scored on data the model never saw"),
       el(
@@ -493,7 +513,7 @@ function buildUI(mount, meta) {
     el("div", { id: "tox-notebook" }),
     el(
       "section",
-      { class: "panel" },
+      { class: "panel", id: "tox-library" },
       el("div", { class: "label" }, "SCREEN THE WHOLE LIBRARY"),
       el("h2", {}, "Most toxic chemicals under these conditions"),
       el(
@@ -510,7 +530,7 @@ function buildUI(mount, meta) {
 }
 
 // ----------------------------------------------------------------- render logic
-function renderVerdict(data) {
+function renderVerdict(data, mae) {
   const s = data.selected;
   const verdict = document.getElementById("tox-verdict");
   const call = document.getElementById("tox-call");
@@ -520,6 +540,12 @@ function renderVerdict(data) {
 
   const state = s.borderline ? "borderline" : s.toxic ? "toxic" : "safe";
   verdict.className = "verdict " + state;
+  let stamp = document.getElementById("tox-stamp");
+  if (!stamp) {
+    stamp = el("p", { class: "verdict-stamp", id: "tox-stamp" });
+    verdict.prepend(stamp);
+  }
+  stamp.textContent = s.borderline ? "Too close to call" : "Clear of the error band";
   call.textContent = s.toxic ? "TOXIC" : "NOT TOXIC";
 
   const margin = Math.abs(s.margin).toFixed(2);
@@ -572,6 +598,17 @@ function renderVerdict(data) {
   marker.style.left = position + "%";
   marker.dataset.tag = `${fmtMg(s.mg)} mg/L`;
 
+  // The same axis carries the error bar (±MAE, in the same log units) and the
+  // threshold, shifted from log10 mol/L onto log10 mg/L for this chemical.
+  const toPct = (lm) => Math.min(100, Math.max(0, ((lm + 4) / 8) * 100)) + "%";
+  const shift = logMg - s.log;
+  const scale = document.getElementById("tox-scale");
+  scale.dataset.state = state;
+  scale.style.setProperty("--pos", position + "%");
+  scale.style.setProperty("--lo", toPct(logMg - mae));
+  scale.style.setProperty("--hi", toPct(logMg + mae));
+  scale.style.setProperty("--cut", toPct(s.cutoff + shift));
+
   // observed-vs-predicted and duration sweep
   const obs = s.obs_log == null
     ? el(
@@ -618,7 +655,7 @@ function renderVerdict(data) {
           el(
             "td",
             {},
-            el("span", { class: "pill " + (r.toxic ? "toxic" : "safe") }, r.toxic ? "Toxic" : "Not toxic")
+            callPill(r)
           )
         )
       )
@@ -763,11 +800,7 @@ function renderScreen(data, onPick) {
             el(
               "td",
               {},
-              el(
-                "span",
-                { class: "pill " + (r.toxic ? "toxic" : "safe") },
-                r.toxic ? "Toxic" : "Not toxic"
-              )
+              callPill(r)
             )
           )
         )
@@ -879,7 +912,7 @@ function renderNotebook(nb) {
   mount.replaceChildren(
     el(
       "section",
-      { class: "panel" },
+      { class: "panel", id: "tox-models" },
       el("div", { class: "label" }, "WHY THIS MODEL"),
       el("h2", {}, "The nine models from the notebook"),
       el(
@@ -904,7 +937,7 @@ function renderNotebook(nb) {
     ),
     el(
       "section",
-      { class: "panel" },
+      { class: "panel", id: "tox-species" },
       el("div", { class: "label" }, "WHERE IT FAILS"),
       el("h2", {}, "The species the model gets wrong"),
       el(
@@ -924,6 +957,14 @@ function renderNotebook(nb) {
       )
     )
   );
+}
+
+// Header status pill (present on the page shells; harmless when absent).
+function setStatus(state, text) {
+  const pill = document.getElementById("tox-status");
+  if (!pill) return;
+  pill.dataset.state = state;
+  pill.textContent = text;
 }
 
 // ------------------------------------------------------------------- bootstrap
@@ -962,11 +1003,15 @@ async function main() {
         el("pre", {}, String(err))
       )
     );
+    setStatus("error", "Model files not found");
     return;
   }
 
   const { chemSelect, search } = buildUI(mount, meta);
   renderNotebook(notebookData);
+  if (!notebookData) {
+    document.querySelectorAll("[data-needs-notebook]").forEach((n) => (n.hidden = true));
+  }
 
   // Populate the chemical dropdown. The list is capped so the <select> stays
   // usable; the current pick is always kept in it so a filter cannot orphan it.
@@ -1075,7 +1120,7 @@ async function main() {
       };
       if (!params.cas) return;
       const data = JSON.parse(runPy(JSON.stringify(params)));
-      renderVerdict(data);
+      renderVerdict(data, params.mae);
       renderScores(data);
       renderScreen(data, (cas) => {
         selectedCas = cas;
@@ -1120,6 +1165,7 @@ async function main() {
   });
 
   update();
+  setStatus("ready", "Model ready · runs in your browser");
   window.TOX_READY = true;
 }
 

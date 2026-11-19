@@ -11,6 +11,7 @@ Pyodide, so the page can be opened from any static host with no backend.
 | `export_model.py` | Trains the model on the ADORE t-F2F data and writes `data/*.json`. Run it again whenever the model changes. |
 | `toxicity-app.js` | The UI plus the Python predictor source that runs in Pyodide. |
 | `toxicity-app.css` | Styling. |
+| `fonts/` | Self-hosted Atkinson Hyperlegible Next (variable WOFF2, SIL Open Font License) used by the stylesheet. |
 | `index.html` | Plain-HTML version of the page. |
 | `toxicity-explorer.qmd` | Quarto version of the same page, for rendering alongside the rest of the course material. |
 | `data/model.json` | Exported gradient-boosted trees + preprocessing parameters (158 KB). |

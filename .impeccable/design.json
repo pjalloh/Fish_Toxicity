@@ -1,0 +1,541 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-19T13:26:54+00:00",
+  "title": "Design System: Fish Toxicity Explorer",
+  "extensions": {
+    "colorMeta": {
+      "figure-blue": {
+        "role": "primary",
+        "displayName": "Figure Blue",
+        "canonical": "#0a4f8a",
+        "tonalRamp": [
+          "#000b1d",
+          "#082643",
+          "#1a446d",
+          "#2d649b",
+          "#4f86c0",
+          "#7da9d9",
+          "#abcdf3",
+          "#d9f1ff"
+        ]
+      },
+      "figure-blue-deep": {
+        "role": "primary",
+        "displayName": "Plate-Band Deep Blue",
+        "canonical": "#073a66",
+        "tonalRamp": [
+          "#020c19",
+          "#10263d",
+          "#244464",
+          "#3a648f",
+          "#5b86b3",
+          "#85a9ce",
+          "#b1ccea",
+          "#def1ff"
+        ]
+      },
+      "figure-tint": {
+        "role": "primary",
+        "displayName": "Figure Tint",
+        "canonical": "#e3eef8",
+        "tonalRamp": [
+          "#090b0e",
+          "#21262a",
+          "#3c4349",
+          "#5a626a",
+          "#7b848c",
+          "#9fa6ad",
+          "#c4cacf",
+          "#ebeff3"
+        ]
+      },
+      "figure-on": {
+        "role": "primary",
+        "displayName": "On-Band Pale Blue",
+        "canonical": "#d6e5f2",
+        "tonalRamp": [
+          "#080c0f",
+          "#20262b",
+          "#3a434b",
+          "#57636d",
+          "#78848f",
+          "#9ca7b0",
+          "#c2cad1",
+          "#eaeff4"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Cool Ground",
+        "canonical": "#f2f5f7",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#232527",
+          "#404244",
+          "#5f6263",
+          "#808384",
+          "#a3a5a7",
+          "#c7c9cb",
+          "#eceff1"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Sheet White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "layer": {
+        "role": "neutral",
+        "displayName": "Layer Grey-Blue",
+        "canonical": "#eaf0f4",
+        "tonalRamp": [
+          "#080c0e",
+          "#212629",
+          "#3e4346",
+          "#5d6265",
+          "#7e8387",
+          "#a0a6aa",
+          "#c4cace",
+          "#e9eff3"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#14202b",
+        "tonalRamp": [
+          "#080c0f",
+          "#1f262c",
+          "#3a434c",
+          "#56636f",
+          "#778491",
+          "#9ba7b1",
+          "#c2cad3",
+          "#e9eff5"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Slate",
+        "canonical": "#4f5d6a",
+        "tonalRamp": [
+          "#080c0f",
+          "#1f262c",
+          "#3a434c",
+          "#56636f",
+          "#778491",
+          "#9ba7b1",
+          "#c1cad3",
+          "#e9eff5"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#d5dde3",
+        "tonalRamp": [
+          "#090b0d",
+          "#222628",
+          "#3e4346",
+          "#5c6267",
+          "#7d8388",
+          "#a0a6aa",
+          "#c5cacd",
+          "#eceff1"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Strong Rule",
+        "canonical": "#7a8794",
+        "tonalRamp": [
+          "#080c0f",
+          "#20262c",
+          "#3b434b",
+          "#57636e",
+          "#788490",
+          "#9ca6b0",
+          "#c2cad2",
+          "#eaeff5"
+        ]
+      },
+      "toxic-vermilion": {
+        "role": "secondary",
+        "displayName": "Vermilion",
+        "canonical": "#d55e00",
+        "tonalRamp": [
+          "#1e0200",
+          "#451100",
+          "#712700",
+          "#a03f00",
+          "#c66227",
+          "#e18d62",
+          "#fab897",
+          "#ffe3cc"
+        ]
+      },
+      "toxic-ink": {
+        "role": "secondary",
+        "displayName": "Toxic Ink",
+        "canonical": "#b34700",
+        "tonalRamp": [
+          "#1d0200",
+          "#451200",
+          "#702700",
+          "#9f3f02",
+          "#c66232",
+          "#e08d68",
+          "#fab89b",
+          "#ffe3cf"
+        ]
+      },
+      "toxic-wash": {
+        "role": "secondary",
+        "displayName": "Toxic Wash",
+        "canonical": "#fcede3",
+        "tonalRamp": [
+          "#0e0a08",
+          "#2a2420",
+          "#49403a",
+          "#6a5f57",
+          "#8c8077",
+          "#ada39c",
+          "#cfc7c2",
+          "#f3ede9"
+        ]
+      },
+      "safe-green": {
+        "role": "secondary",
+        "displayName": "Bluish Green",
+        "canonical": "#009e73",
+        "tonalRamp": [
+          "#001106",
+          "#002f1c",
+          "#005135",
+          "#007551",
+          "#219871",
+          "#66b897",
+          "#9dd9be",
+          "#d1fae7"
+        ]
+      },
+      "safe-ink": {
+        "role": "secondary",
+        "displayName": "Safe Ink",
+        "canonical": "#00704f",
+        "tonalRamp": [
+          "#001007",
+          "#002d1e",
+          "#0b4e37",
+          "#1d7253",
+          "#459474",
+          "#77b499",
+          "#a8d5c0",
+          "#d8f7e8"
+        ]
+      },
+      "safe-wash": {
+        "role": "secondary",
+        "displayName": "Safe Wash",
+        "canonical": "#e2f4ee",
+        "tonalRamp": [
+          "#080c0b",
+          "#202725",
+          "#3a4541",
+          "#576560",
+          "#778681",
+          "#9ca8a4",
+          "#c2ccc8",
+          "#e9f0ee"
+        ]
+      },
+      "edge-orange": {
+        "role": "secondary",
+        "displayName": "Orange",
+        "canonical": "#e69f00",
+        "tonalRamp": [
+          "#180600",
+          "#3c1c00",
+          "#633600",
+          "#8d5200",
+          "#b27400",
+          "#ce9b49",
+          "#eac288",
+          "#ffeac2"
+        ]
+      },
+      "edge-ink": {
+        "role": "secondary",
+        "displayName": "Edge Ink",
+        "canonical": "#8a5a00",
+        "tonalRamp": [
+          "#150800",
+          "#361f00",
+          "#5b3a02",
+          "#825710",
+          "#a67939",
+          "#c39e6d",
+          "#e1c49f",
+          "#ffebd1"
+        ]
+      },
+      "edge-wash": {
+        "role": "secondary",
+        "displayName": "Edge Wash",
+        "canonical": "#fdf2dc",
+        "tonalRamp": [
+          "#0d0b06",
+          "#29241b",
+          "#484134",
+          "#69604f",
+          "#8a816f",
+          "#aca495",
+          "#cec8bd",
+          "#f2eee6"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The headline question on the blue band only."
+      },
+      "verdict": {
+        "displayName": "Verdict",
+        "purpose": "The call word in panel a, in its state ink."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Panel titles beside the panel letter."
+      },
+      "readout-value": {
+        "displayName": "Readout value",
+        "purpose": "Tabular numbers in the ruled readout grid."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Primer cell headings and detail sub-sections."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, inputs, notes."
+      },
+      "body-small": {
+        "displayName": "Body small",
+        "purpose": "Panel intros, primer text, table cells, nav, buttons."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Readout keys, table headers, pills, stamp, axis ticks and direction labels; sentence case."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "System mono stack (ui-monospace, SF Mono, Menlo, Consolas) at 0.88em on the layer tint; literal identifiers such as column names and file paths only, never a display or label voice."
+      }
+    },
+    "shadows": [
+      {
+        "name": "nav-lift",
+        "value": "0 2px 8px #0a1e3020",
+        "purpose": "Sticky section nav only."
+      },
+      {
+        "name": "marker-lift",
+        "value": "0 1px 3px #14202b40",
+        "purpose": "Prediction dot on the scale figure, with a 2.5px white ring."
+      },
+      {
+        "name": "status-halo",
+        "value": "0 0 0 3px <state-hue>40",
+        "purpose": "Translucent ring around the model-status dot."
+      },
+      {
+        "name": "focus-ring-field",
+        "value": "0 0 0 3px #0a4f8a40",
+        "purpose": "Focus on inputs and selects (with figure-blue border)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-figure",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Error bar, marker and threshold moving on the scale (0.3s)."
+      },
+      {
+        "name": "state-fade",
+        "value": "0.15s",
+        "purpose": "Border, colour and ring transitions on fields and nav links."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transition: none",
+        "purpose": "All transitions removed under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack",
+        "value": "960px"
+      },
+      {
+        "name": "phone",
+        "value": "700px"
+      }
+    ],
+    "layout": {
+      "container": "1328px",
+      "measure": "68ch",
+      "navHeight": "48px",
+      "controlsColumn": "minmax(280px, 360px)"
+    }
+  },
+  "components": [
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "The only button style: outlined in figure blue, fills on hover or when pressed.",
+      "html": "<button class=\"ds-btn\">Screen the library</button> <button class=\"ds-btn\" aria-pressed=\"true\">mg/L</button>",
+      "css": ".ds-btn{font-family:\"Atkinson Hyperlegible Next\",\"Atkinson Hyperlegible\",system-ui,sans-serif;font-size:0.9375rem;font-weight:600;min-height:40px;padding:8px 14px;border:1.5px solid var(--fig,#0a4f8a);border-radius:8px;background:#fff;color:var(--fig,#0a4f8a);cursor:pointer;transition:background .15s,color .15s}.ds-btn:hover,.ds-btn[aria-pressed=\"true\"]{background:var(--fig,#0a4f8a);color:#fff}.ds-btn:focus-visible{outline:3px solid #0a4f8a;outline-offset:2px}"
+    },
+    {
+      "name": "Field with Select",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Label above, 44px control, muted hint below; figure-blue border and ring on focus.",
+      "html": "<label class=\"ds-field\"><span>Exposure duration</span><select class=\"ds-input\"><option>96 h</option><option>48 h</option></select><small>How long the fish were exposed</small></label>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:6px;font-family:\"Atkinson Hyperlegible Next\",\"Atkinson Hyperlegible\",system-ui,sans-serif;color:#14202b;max-width:320px}.ds-field>span{font-weight:700;font-size:0.9375rem}.ds-field small{font-size:0.8125rem;color:#4f5d6a}.ds-input{font:inherit;font-size:1rem;min-height:44px;padding:9px 38px 9px 12px;border:1.5px solid #7a8794;border-radius:8px;background:#fff url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1.5 1.5 7 7l5.5-5.5' fill='none' stroke='%230a4f8a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") no-repeat right 13px center;color:#14202b;appearance:none;transition:border-color .15s,box-shadow .15s}.ds-input:hover{border-color:#0a4f8a}.ds-input:focus-visible{outline:none;border-color:#0a4f8a;box-shadow:0 0 0 3px #0a4f8a40}"
+    },
+    {
+      "name": "Section Nav",
+      "kind": "nav",
+      "refersTo": "section-nav",
+      "description": "Sticky deep-blue bar; lettered items share the panel's letter.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\"><b>a</b>Try the model</a><a href=\"#\"><b>b</b>How often is the call right?</a><a href=\"#\">Limits &amp; sources</a></nav>",
+      "css": ".ds-nav{display:flex;gap:2px;background:#073a66;padding:0 16px;box-shadow:0 2px 8px #0a1e3020;font-family:\"Atkinson Hyperlegible Next\",\"Atkinson Hyperlegible\",system-ui,sans-serif;}.ds-nav a{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;color:#c4d7ea;text-decoration:none;font-size:0.9375rem;font-weight:600;white-space:nowrap;transition:color .15s,box-shadow .15s}.ds-nav a:hover{color:#fff;box-shadow:inset 0 -3px 0 #ffffff55}.ds-nav a:focus-visible{outline:3px solid #fff;outline-offset:-3px}.ds-nav b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:5px;background:#ffffff1f;color:#fff;font-size:0.8125rem}"
+    },
+    {
+      "name": "Call Pills",
+      "kind": "chip",
+      "refersTo": "call-pill-toxic",
+      "description": "Table call chips in three states (toxic, not toxic, borderline): ink on wash, with a dot, square or diamond so state never relies on colour. Borderline appends \"· too close\", which wraps to its own line in tables at 700px and below, the pill squaring to a 6px radius.",
+      "html": "<span class=\"ds-pill ds-toxic\">toxic</span> <span class=\"ds-pill ds-safe\">not toxic</span> <span class=\"ds-pill ds-edge\">toxic<span class=\"ds-note\"> · too close</span></span>",
+      "css": ".ds-pill{display:inline-flex;align-items:center;gap:6px;font-family:\"Atkinson Hyperlegible Next\",\"Atkinson Hyperlegible\",system-ui,sans-serif;font-size:0.8125rem;font-weight:700;padding:2px 9px 2px 7px;border-radius:999px;white-space:nowrap}.ds-pill::before{content:\"\";width:8px;height:8px;border-radius:50%;background:currentColor}.ds-toxic{background:#fcede3;color:#b34700}.ds-safe{background:#e2f4ee;color:#00704f}.ds-safe::before{border-radius:2px}.ds-edge{background:#fdf2dc;color:#8a5a00}.ds-edge::before{border-radius:1px;transform:rotate(45deg);width:7px;height:7px}.ds-note{font-weight:600}"
+    },
+    {
+      "name": "Lettered Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "White figure plate on the cool ground, hairline border, panel-letter tab, Fig. legend.",
+      "html": "<section class=\"ds-panel\"><h2><span class=\"ds-letter\">b</span>How often is the call right?</h2><p>On chemicals the model never saw, the call matches the lab label 78.7% of the time.</p><small><b>Fig. b |</b> Held-out test set, threshold 1 mg/L.</small></section>",
+      "css": ".ds-panel{background:#fff;border:1px solid #d5dde3;border-radius:10px;padding:24px 28px 26px;font-family:\"Atkinson Hyperlegible Next\",\"Atkinson Hyperlegible\",system-ui,sans-serif;color:#14202b;line-height:1.55;max-width:640px}.ds-panel h2{display:flex;align-items:center;gap:12px;margin:0 0 6px;font-size:1.375rem;font-weight:800;letter-spacing:-0.01em;line-height:1.25}.ds-letter{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:6px;background:#0a4f8a;color:#fff;font-size:1.0625rem;font-weight:800}.ds-panel p{margin:0;font-size:0.9375rem;color:#4f5d6a;max-width:68ch}.ds-panel small{display:block;margin-top:8px;font-size:0.875rem;color:#4f5d6a}.ds-panel small b{color:#14202b}"
+    },
+    {
+      "name": "Verdict with Stamp",
+      "kind": "custom",
+      "refersTo": "verdict-borderline",
+      "description": "The call word in state ink on its wash, with a real-text stamp stating how firm the call is.",
+      "html": "<div class=\"ds-verdict\"><p class=\"ds-stamp\">Too close to call</p><p class=\"ds-call\">TOXIC</p><p class=\"ds-sub\">Called toxic, but only by 0.30 log units, inside the model's average error of 0.74.</p></div>",
+      "css": ".ds-verdict{position:relative;padding:14px 22px 16px;border-radius:8px;border:1.5px solid #f0cf88;background:#fdf2dc;font-family:\"Atkinson Hyperlegible Next\",\"Atkinson Hyperlegible\",system-ui,sans-serif;color:#14202b;max-width:640px}.ds-call{margin:0;font-size:2.75rem;line-height:1.05;font-weight:800;letter-spacing:-0.01em;color:#8a5a00}.ds-stamp{position:absolute;top:16px;right:22px;margin:0;font-size:0.8125rem;font-weight:700;padding:4px 11px;border-radius:999px;border:1.5px solid currentColor;background:#fff7e6;color:#8a5a00}.ds-sub{margin:8px 0 0;font-size:1.0625rem}"
+    },
+    {
+      "name": "Scale with Error Bar",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Fig. a: prediction dot with its ±MAE bar and a dashed threshold on a log mg/L axis, direction labels \"← more toxic\" / \"less toxic →\" beneath.",
+      "html": "<div class=\"ds-scale\" style=\"--pos:45%;--lo:35%;--hi:55%;--cut:51%\"><div class=\"ds-marker\" data-tag=\"0.611 mg/L\"></div></div><div class=\"ds-ticks\"><span>0.0001</span><span>1</span><span>10 000 mg/L</span></div>",
+      "css": ".ds-scale{--mark:#e69f00;position:relative;height:68px;border-bottom:1.5px solid #7a8794;background:#f7f9fa;border-radius:6px 6px 0 0;font-family:\"Atkinson Hyperlegible Next\",\"Atkinson Hyperlegible\",system-ui,sans-serif;max-width:640px}.ds-scale::before{content:\"\";position:absolute;top:34px;left:var(--lo);width:calc(var(--hi) - var(--lo));height:20px;margin-top:-10px;border-left:3px solid var(--mark);border-right:3px solid var(--mark);background:linear-gradient(var(--mark),var(--mark)) center/100% 3px no-repeat;transition:left .3s cubic-bezier(0.16,1,0.3,1),width .3s cubic-bezier(0.16,1,0.3,1)}.ds-scale::after{content:\"threshold\";position:absolute;top:6px;bottom:0;left:var(--cut);padding-left:6px;border-left:2px dashed #14202b;font-size:0.75rem;font-weight:700;line-height:1;color:#14202b}.ds-marker{position:absolute;top:34px;left:var(--pos);width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--mark);border:2.5px solid #fff;box-shadow:0 1px 3px #14202b40;z-index:1}.ds-marker::after{content:attr(data-tag);position:absolute;top:22px;left:50%;transform:translateX(-50%);font-size:0.8125rem;font-weight:700;white-space:nowrap;color:#14202b;background:#f7f9fa;padding:1px 5px;border-radius:3px}.ds-ticks{display:flex;justify-content:space-between;max-width:640px;margin-top:4px;font-family:\"Atkinson Hyperlegible Next\",\"Atkinson Hyperlegible\",system-ui,sans-serif;font-size:0.8125rem;color:#4f5d6a;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Readout Row",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Ruled data row of key, tabular value and unit; never cards. Three across in panel a, five across in panel b (three under 960px), two under 700px.",
+      "html": "<div class=\"ds-readouts\"><div><div class=\"ds-k\">Predicted LC50</div><div class=\"ds-v\">-5.73</div><div class=\"ds-u\">log10 mol/L</div></div><div><div class=\"ds-k\">Threshold</div><div class=\"ds-v\">-5.43</div><div class=\"ds-u\">toxic at or below</div></div><div><div class=\"ds-k\">Same LC50 in mass</div><div class=\"ds-v\">0.611</div><div class=\"ds-u\">0.1 – 1 mg/L (band 2)</div></div></div>",
+      "css": ".ds-readouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #d5dde3;font-family:\"Atkinson Hyperlegible Next\",\"Atkinson Hyperlegible\",system-ui,sans-serif;color:#14202b;max-width:640px}.ds-readouts>div{padding:12px 16px 12px 0;border-bottom:1px solid #d5dde3}.ds-k,.ds-u{font-size:0.8125rem;color:#4f5d6a}.ds-k{font-weight:600}.ds-v{font-size:1.5rem;font-weight:800;line-height:1.25;font-variant-numeric:tabular-nums;letter-spacing:-0.01em}"
+    },
+    {
+      "name": "Model Status Pill",
+      "kind": "chip",
+      "refersTo": "status-pill",
+      "description": "Band-mounted status with a state dot: orange loading, green ready, red-orange error.",
+      "html": "<div style=\"background:#0a4f8a;padding:16px\"><p class=\"ds-status\" data-state=\"ready\">Model ready · runs in your browser</p></div>",
+      "css": ".ds-status{display:inline-flex;align-items:center;gap:8px;margin:0;background:#073a66;color:#fff;font-family:\"Atkinson Hyperlegible Next\",\"Atkinson Hyperlegible\",system-ui,sans-serif;font-size:0.875rem;font-weight:600;padding:7px 14px 7px 12px;border-radius:999px;white-space:nowrap}.ds-status::before{content:\"\";width:9px;height:9px;border-radius:50%;background:#e69f00;box-shadow:0 0 0 3px #e69f0040}.ds-status[data-state=\"ready\"]::before{background:#3fd1a4;box-shadow:0 0 0 3px #3fd1a440}.ds-status[data-state=\"error\"]::before{background:#ff8a5c;box-shadow:0 0 0 3px #ff8a5c40}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Journal Figure Plate",
+    "overview": "The page reads like a set of plates from a scientific paper. Each result sits on a white sheet tagged with a square blue panel letter (a to e), carries a legend that begins \"Fig. x |\", and draws its prediction as a point with an error bar on a real axis. The figure-blue header band and the deep-blue section nav frame everything; below them, a cool grey-blue ground holds the plates apart.\n\nThe density is dashboard-high but quiet. One typeface (Atkinson Hyperlegible Next) does all the work, weight carries hierarchy, and the colour that means something is reserved for data: the Okabe–Ito colour-blind-safe set assigns vermilion to toxic, bluish green to not toxic, orange to too close to call, and figure blue to the model and the interface. States are stamped, never hidden: a borderline call keeps its word and gains a \"Too close to call\" stamp.\n\nThe system refuses the KPI-card dashboard and the decorative gradient gauge. Numbers sit in ruled data rows, not floating cards, and the only drawn figure is a measurement.",
+    "keyCharacteristics": [
+      "Lettered white panels on a cool ground, hairline-ruled, gently rounded (10px).",
+      "One sans family at weights 400 to 800; display and verdict at 800.",
+      "Okabe–Ito state colours, each with an ink and a wash, always paired with a word and a shape.",
+      "Every prediction is drawn with its ±MAE error bar against a dashed threshold.",
+      "Readouts as a ruled grid with tabular figures.",
+      "Flat by default; the only shadows are the sticky nav's lift and the prediction marker."
+    ],
+    "rules": [
+      {
+        "name": "The Series Rule",
+        "body": "Vermilion, bluish green and orange mean toxic, not toxic and too close to call, everywhere and only. Figure blue is the model and the interface. No state hue is used decoratively.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink-and-Wash Rule",
+        "body": "Each state has three values: the pure hue for marks in figures, a darker ink for text, a pale wash for fills. State text is always ink on wash, never the pure hue on white.",
+        "section": "colors"
+      },
+      {
+        "name": "The Not-Colour-Alone Rule",
+        "body": "Every state carries a word and a shape as well as a colour: call pills use a dot (toxic), a square (not toxic) or a diamond (too close), and the verdict carries a written stamp.",
+        "section": "colors"
+      },
+      {
+        "name": "The Weight-Not-Face Rule",
+        "body": "One family carries every role. Hierarchy is built from 400 / 600 / 700 / 800 and size; no display face, no second sans. The system mono stack is not a second voice: it marks literal identifiers inside running text and nothing else.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence-Case Rule",
+        "body": "Labels and sub-headings are set in sentence case, never tracked uppercase.",
+        "section": "typography"
+      },
+      {
+        "name": "The Measure Rule",
+        "body": "Prose blocks (intros, legends, limits, notes) cap at 68ch.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Plate Rule",
+        "body": "Panels never cast shadows. A plate is separated by ground and a 1px hairline, as on a printed page.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** tag every figure panel with its panel letter and begin its legend \"Fig. x |\".",
+      "**Do** draw every prediction with its error bar and the threshold on the same axis.",
+      "**Do** use ink-on-wash for state text and keep pure Okabe–Ito hues for figure marks.",
+      "**Do** pair every state colour with a word and a shape (dot, square, diamond, stamp).",
+      "**Do** stamp an uncertain state (\"Too close to call\") rather than hiding or softening the call.",
+      "**Do** present numbers in ruled readout rows and tables with tabular figures.",
+      "**Do** cap prose at 68ch and keep the one-family, weight-led hierarchy."
+    ],
+    "donts": [
+      "**Don't** build KPI cards or decorative gradient gauges; numbers live in ruled rows and figures.",
+      "**Don't** use vermilion, bluish green or orange for anything that is not a toxicity state.",
+      "**Don't** put shadows on panels; lift is reserved for the sticky nav and the prediction marker.",
+      "**Don't** add tracked-uppercase eyebrows or kickers above panel titles; the panel letter is the section's identity.",
+      "**Don't** introduce a second typeface or a system display face."
+    ]
+  }
+}
