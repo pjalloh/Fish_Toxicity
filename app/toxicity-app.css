@@ -137,6 +137,8 @@ code {
 
 .hero p { margin: 10px 0 0; font-size: 1.125rem; max-width: 60ch; color: var(--fig-on); }
 .hero .meta { font-size: 0.875rem; margin-top: 8px; color: var(--fig-on); }
+.hero .credits { margin-top: 6px; font-size: 1rem; color: #fff; }
+.hero .credits strong { font-weight: 700; }
 
 .status {
   display: inline-flex;
@@ -296,16 +298,22 @@ small { display: block; font-size: 0.875rem; color: var(--muted); margin-top: 8p
   grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
   column-gap: 32px;
   align-items: start;
+  /* The last-but-one row is flexible: when the controls column grows (Advanced
+     settings open), the extra height lands there, not between the verdict,
+     the figure and the readouts. */
+  grid-template-rows: auto auto auto auto auto 1fr auto;
 }
 
 #tox-panel > h2 { grid-column: 1 / -1; }
 #tox-panel > p.muted { grid-column: 1; grid-row: 7; margin: 16px 0 0; }
 
-#tox-panel > .toolbar { grid-column: 1; grid-row: 2 / span 5; }
+#tox-panel > .toolbar { grid-column: 1; grid-row: 2 / 7; }
 #tox-panel > .verdict { grid-column: 2; grid-row: 2; }
 #tox-panel > div:has(> .scale) { grid-column: 2; grid-row: 3; }
 #tox-panel > .readouts { grid-column: 2; grid-row: 4; }
-#tox-panel > #tox-detail { grid-column: 2; grid-row: 5 / span 3; }
+#tox-panel > #tox-detail { grid-column: 2; grid-row: 5 / 8; }
+/* A pinned column taller than the screen could never show its bottom. */
+.toolbar:has(.advanced[open]) { position: static; }
 
 .toolbar {
   display: grid;
@@ -320,6 +328,45 @@ small { display: block; font-size: 0.875rem; color: var(--muted); margin-top: 8p
 }
 
 .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+
+/* Everything except the chemical lives behind one disclosure. The closed bar
+   still states the current settings, so the defaults are never invisible. */
+.advanced {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--rule-strong);
+  padding-top: 4px;
+}
+
+.advanced > summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 12px;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 0;
+  cursor: pointer;
+  list-style: none;
+  border-radius: 6px;
+}
+.advanced > summary::-webkit-details-marker { display: none; }
+
+.advanced > summary::after {
+  content: "";
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: 14px;
+  height: 9px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1.5 1.5 7 7l5.5-5.5' fill='none' stroke='%230a4f8a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center;
+  transition: transform 0.2s var(--ease);
+}
+.advanced[open] > summary::after { transform: rotate(180deg); }
+
+.advanced-title { font-weight: 700; color: var(--fig); }
+.advanced > summary:hover .advanced-title { text-decoration: underline; text-underline-offset: 0.18em; }
+.advanced-summary { grid-column: 1; font-size: 0.8125rem; color: var(--muted); }
+.advanced[open] .advanced-summary { display: none; }
+
+.advanced-body { display: grid; grid-template-columns: 1fr; gap: 16px; padding: 8px 0 4px; }
 .field > span { font-weight: 700; font-size: 0.9375rem; }
 .field small { margin-top: 0; font-size: 0.8125rem; }
 
@@ -677,6 +724,8 @@ footer.sources {
   color: var(--muted);
 }
 
+footer.sources p { margin: 0 0 4px; }
+
 pre { white-space: pre-wrap; font-size: 0.875rem; background: var(--layer); padding: 12px; border-radius: 6px; }
 
 /* ----------------------------------------------------------------- responsive */
@@ -688,6 +737,7 @@ pre { white-space: pre-wrap; font-size: 0.875rem; background: var(--layer); padd
   #tox-panel > #tox-detail { order: 3; }
   .toolbar { position: static; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
   .field.wide { grid-column: 1 / -1; }
+  .advanced-body { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
 }
 
 @media (max-width: 700px) {

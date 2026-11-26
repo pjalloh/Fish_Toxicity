@@ -49,6 +49,75 @@ const BANDS = [
 ];
 const bandFor = (mg) => BANDS.find((b) => mg < b.max).label;
 
+// Everyday chemicals for the basic picker. Every CAS number here is in the
+// ADORE library (data/chemicals.json); `label` overrides the dataset's name
+// where that name is technical, `hint` says where people meet the chemical.
+const COMMON_CHEMICALS = [
+  {
+    group: "Food and drink",
+    items: [
+      { cas: "58-08-2", hint: "coffee, tea and energy drinks" },
+      { cas: "54-11-5", hint: "tobacco and vapes" },
+      { cas: "64-17-5", hint: "the alcohol in drinks" },
+      { cas: "64-19-7", hint: "what makes vinegar sour" },
+      { cas: "144-55-8", label: "Baking soda", hint: "sodium bicarbonate" },
+      { cas: "532-32-1", label: "Sodium benzoate", hint: "preservative in soft drinks" },
+      { cas: "128-44-9", label: "Saccharin", hint: "artificial sweetener" },
+      { cas: "2216-51-5", label: "Menthol", hint: "mint flavouring" },
+    ],
+  },
+  {
+    group: "Medicines",
+    items: [
+      { cas: "50-78-2", hint: "painkiller" },
+      { cas: "103-90-2", label: "Paracetamol", hint: "painkiller, also called acetaminophen" },
+      { cas: "15307-79-6", label: "Diclofenac", hint: "anti-inflammatory pills and gels" },
+      { cas: "56296-78-7", label: "Fluoxetine", hint: "antidepressant" },
+      { cas: "298-46-4", hint: "epilepsy medicine" },
+    ],
+  },
+  {
+    group: "Around the home",
+    items: [
+      { cas: "67-64-1", hint: "nail polish remover" },
+      { cas: "67-63-0", label: "Rubbing alcohol", hint: "isopropanol, in hand sanitiser" },
+      { cas: "151-21-3", label: "Sodium lauryl sulfate", hint: "foaming agent in shampoo and toothpaste" },
+      { cas: "3380-34-5", hint: "antibacterial agent once common in soaps" },
+      { cas: "134-62-3", hint: "insect repellent" },
+      { cas: "80-05-7", hint: "used to make some hard plastics" },
+      { cas: "91-20-3", hint: "mothballs" },
+      { cas: "2893-78-9", label: "Pool chlorine tablets", hint: "sodium dichloroisocyanurate" },
+      { cas: "57-13-6", hint: "fertiliser and moisturising creams" },
+    ],
+  },
+  {
+    group: "Garden and farm",
+    items: [
+      { cas: "1071-83-6", hint: "weedkiller" },
+      { cas: "94-75-7", label: "2,4-D", hint: "lawn weedkiller" },
+      { cas: "1912-24-9", hint: "farm weedkiller, mostly on maize" },
+      { cas: "52645-53-1", hint: "insecticide in flea and lice treatments" },
+      { cas: "138261-41-3", hint: "insecticide in flea treatments and seed coatings" },
+      { cas: "121-75-5", hint: "insecticide used against mosquitoes and head lice" },
+      { cas: "50-29-3", label: "DDT", hint: "insecticide now banned in most countries" },
+      { cas: "83-79-4", hint: "plant-derived pesticide used to clear fish from lakes" },
+    ],
+  },
+  {
+    group: "Fuels and industry",
+    items: [
+      { cas: "71-43-2", hint: "a component of petrol" },
+      { cas: "108-88-3", hint: "paint thinner and petrol" },
+      { cas: "100-42-5", hint: "building block of polystyrene" },
+      { cas: "75-01-4", hint: "building block of PVC" },
+      { cas: "108-95-2", hint: "used to make plastics and disinfectants" },
+      { cas: "143-33-9", hint: "used in gold mining" },
+      { cas: "118-96-7", label: "TNT", hint: "explosive" },
+    ],
+  },
+];
+const DEFAULT_CHEMICAL = "58-08-2"; // caffeine
+
 const PYTHON_SOURCE = String.raw`
 import json
 import numpy as np
@@ -342,7 +411,8 @@ function buildUI(mount, meta) {
   const option = (value, label, selected) =>
     el("option", { value, selected: selected ? "selected" : null }, label);
 
-  const chemSelect = el("select", { id: "tox-chem", "aria-label": "Chemical" });
+  const commonSelect = el("select", { id: "tox-common" });
+  const chemSelect = el("select", { id: "tox-chem" });
   const search = el("input", {
     id: "tox-search",
     type: "search",
@@ -366,7 +436,25 @@ function buildUI(mount, meta) {
   const controls = el(
     "div",
     { class: "toolbar" },
-    field("Chemical", chemSelect, el("small", { id: "tox-chem-count" }), true),
+    field(
+      "Chemical",
+      commonSelect,
+      el("small", { id: "tox-common-hint" }),
+      true
+    ),
+    el(
+      "details",
+      { class: "advanced", id: "tox-advanced" },
+      el(
+        "summary",
+        {},
+        el("span", { class: "advanced-title" }, "Advanced settings"),
+        el("span", { class: "advanced-summary", id: "tox-advanced-summary" })
+      ),
+      el(
+        "div",
+        { class: "advanced-body" },
+    field("Any chemical in the dataset", chemSelect, el("small", { id: "tox-chem-count" }), true),
     field("Filter by name or CAS", search),
     field(
       "Exposure duration",
@@ -437,6 +525,8 @@ function buildUI(mount, meta) {
       ),
       el("small", {}, "Converted per chemical using its molar mass.")
     )
+      )
+    )
   );
 
   mount.replaceChildren(
@@ -448,10 +538,8 @@ function buildUI(mount, meta) {
       el(
         "p",
         { class: "muted" },
-        `The model runs in your browser — ${meta.n_chemicals} chemicals from the ADORE ` +
-          `fish-mortality data, no server and nothing uploaded. It predicts the ` +
-          `concentration that kills half of the exposed fish (LC50), then calls it ` +
-          `toxic if that concentration falls below your cut-off.`
+        `The model runs in your browser on ${meta.n_chemicals} chemicals from the ADORE fish-mortality data. ` +
+          `It predicts the concentration that kills half the fish (LC50) and calls it toxic if that is at or below your threshold.`
       ),
       controls,
       el(
@@ -488,9 +576,8 @@ function buildUI(mount, meta) {
         el(
           "small",
           {},
-          "Predicted LC50 on a log scale: left is lethal at tiny doses, right is comparatively harmless. " +
-            "The dot is the prediction; the bar spans the model's average error either side of it " +
-            `(±${meta.metrics.mae.toFixed(2)} log units). When the bar crosses the dashed threshold, the call is too close to call.`
+          `The dot is the predicted LC50 and the bar spans the model's average error (±${meta.metrics.mae.toFixed(2)} log units). ` +
+            "If the bar crosses the dashed threshold, the call is too close to call."
         )
       ),
       el("div", { id: "tox-detail" })
@@ -503,9 +590,8 @@ function buildUI(mount, meta) {
       el(
         "p",
         { class: "muted" },
-        "The ADORE split keeps a held-out test set. Applying your cut-off to those " +
-          "predictions turns the regression into the same toxic / not-toxic decision " +
-          "you see above, so the numbers below are what this verdict is actually worth."
+        "Your threshold, applied to tests the model never saw during training. " +
+          "These numbers show what the verdict above is actually worth."
       ),
       el("div", { class: "readouts", id: "tox-scores" }),
       el("div", { id: "tox-confusion" })
@@ -526,7 +612,7 @@ function buildUI(mount, meta) {
     )
   );
 
-  return { chemSelect, search };
+  return { chemSelect, commonSelect, search };
 }
 
 // ----------------------------------------------------------------- render logic
@@ -737,8 +823,7 @@ function renderScores(data) {
     el(
       "small",
       {},
-      "Missed toxics are the expensive error here: a chemical the model clears that " +
-        "the measurements call lethal."
+      "Missed toxics are the costly error: chemicals the model clears that lab measurements call lethal."
     )
   );
 }
@@ -918,10 +1003,8 @@ function renderNotebook(nb) {
       el(
         "p",
         { class: "muted" },
-        "Straight from src/model_comparison.csv — every model fitted with default " +
-          "settings on the same split. The row highlighted below is the one this page " +
-          "runs: gradient boosting with the tuned parameters from the notebook's grid " +
-          "search, which is why it beats its own untuned entry in the same table."
+        "Nine models from src/model_comparison.csv, all fitted with default settings on the same split. " +
+          "The highlighted row is the tuned gradient boosting this page runs, which is why it beats its own untuned entry."
       ),
       comparison,
       el("div", { class: "label", style: "margin-top:18px" }, "GRID SEARCH (src/grid_results.csv)"),
@@ -929,10 +1012,8 @@ function renderNotebook(nb) {
       el(
         "small",
         {},
-        "Note the disagreement: the comparison table is untuned, so it crowns SVR, " +
-          "while the grid search — tuned, cross-validated — puts Random Forest first. " +
-          "Gradient boosting is exported here because 200 shallow trees fit in 158 KB " +
-          "and re-evaluate exactly in the browser."
+        "The untuned table crowns SVR while the tuned grid search puts Random Forest first. " +
+          "Gradient boosting ships here because its 200 shallow trees fit in 158 KB and re-run exactly in the browser."
       )
     ),
     el(
@@ -943,17 +1024,14 @@ function renderNotebook(nb) {
       el(
         "p",
         { class: "muted" },
-        "From src/species_error_summary.csv, species with at least 5 tests, averaged " +
-          "across all nine models. Species is not a model input, so these errors are " +
-          "the cost of that choice: a verdict on the grunion below is wrong by about " +
-          "two orders of magnitude on average, whatever the page says above."
+        "Average error per species across all nine models, from src/species_error_summary.csv (species with at least 5 tests). " +
+          "Species is not a model input, so a call for the grunion at the top is typically off by about 100×."
       ),
       speciesTable,
       el(
         "small",
         {},
-        "Mean MAE is in log10 units — 1.96 means the typical prediction is off by a " +
-          "factor of about 90 in concentration."
+        "Mean MAE is in log10 units: 1.96 means a typical miss of about 90× in concentration."
       )
     )
   );
@@ -1007,7 +1085,7 @@ async function main() {
     return;
   }
 
-  const { chemSelect, search } = buildUI(mount, meta);
+  const { chemSelect, commonSelect, search } = buildUI(mount, meta);
   renderNotebook(notebookData);
   if (!notebookData) {
     document.querySelectorAll("[data-needs-notebook]").forEach((n) => (n.hidden = true));
@@ -1020,12 +1098,50 @@ async function main() {
   const byCas = new Map(sorted.map((c) => [c.cas, c]));
 
   // A recognisable default if present, otherwise the most-tested chemical.
-  const preferred = ["Malathion", "Atrazine", "Permethrin", "Carbaryl"]
-    .map((n) => sorted.find((c) => c.name.toLowerCase() === n.toLowerCase()))
-    .find(Boolean);
+  const preferred = byCas.get(DEFAULT_CHEMICAL);
   let selectedCas = (
     preferred || [...sorted].sort((a, b) => b.n_obs - a.n_obs)[0]
   ).cas;
+
+  // Basic picker: the everyday list, plus an "other" entry for whatever was
+  // chosen from the full list in Advanced settings.
+  const commonCas = new Set();
+  const commonHint = new Map();
+  const commonGroups = COMMON_CHEMICALS.map((g) =>
+    el(
+      "optgroup",
+      { label: g.group },
+      g.items
+        .filter((it) => byCas.has(it.cas))
+        .map((it) => {
+          commonCas.add(it.cas);
+          commonHint.set(it.cas, it.hint);
+          return el("option", { value: it.cas }, `${it.label || byCas.get(it.cas).name} — ${it.hint}`);
+        })
+    )
+  );
+  const otherOption = el("option", { value: "", hidden: "" });
+  commonSelect.replaceChildren(...commonGroups, otherOption);
+
+  function syncCommon() {
+    const hint = document.getElementById("tox-common-hint");
+    if (hint) {
+      const h = commonHint.get(selectedCas);
+      hint.textContent = h
+        ? h.charAt(0).toUpperCase() + h.slice(1) + "."
+        : `One of the ${sorted.length} chemicals in the lab data.`;
+    }
+    if (commonCas.has(selectedCas)) {
+      otherOption.hidden = true;
+      commonSelect.value = selectedCas;
+    } else {
+      const c = byCas.get(selectedCas);
+      otherOption.value = selectedCas;
+      otherOption.textContent = `${c ? c.name : selectedCas} — from the full list`;
+      otherOption.hidden = false;
+      commonSelect.value = selectedCas;
+    }
+  }
 
   function fillOptions(filter) {
     const needle = filter.trim().toLowerCase();
@@ -1062,6 +1178,7 @@ async function main() {
     return matches;
   }
   fillOptions("");
+  syncCommon();
 
   // Pyodide
   const pyodide = await loadPyodide({
@@ -1092,12 +1209,31 @@ async function main() {
     const readout = document.getElementById("tox-cutoff-readout");
     const isDefault = Math.abs(x - meta.adore_match.threshold) < 0.005;
     readout.textContent =
-      `${x.toFixed(2)} = ${micromolar < 0.01 ? micromolar.toExponential(1) : micromolar.toPrecision(3)} µmol/L. ` +
-      `Lower = stricter. ` +
+      `${x.toFixed(2)} = ${micromolar < 0.01 ? micromolar.toExponential(1) : micromolar.toPrecision(3)} µmol/L; lower is stricter. ` +
       (isDefault
-        ? `This default is the threshold that best reproduces ADORE's own 1 mg/L label ` +
+        ? `This default best matches ADORE's own 1 mg/L label ` +
           `(${(meta.adore_match.agreement * 100).toFixed(1)}% of ${meta.adore_match.n.toLocaleString()} rows).`
         : `ADORE's own label is closest to ${meta.adore_match.threshold.toFixed(2)}.`);
+  }
+
+  // One line on the closed Advanced bar, so the defaults are never hidden.
+  function renderAdvancedSummary() {
+    const out = document.getElementById("tox-advanced-summary");
+    if (!out) return;
+    const pick = (id) => {
+      const sel = document.getElementById(id);
+      return sel.options[sel.selectedIndex].textContent.split(" — ")[0];
+    };
+    const threshold =
+      basisMode() === "mass"
+        ? `toxic at or below ${document.getElementById("tox-cutoff-mg").value} mg/L`
+        : `toxic at or below ${Number(document.getElementById("tox-cutoff").value).toFixed(2)} log10 mol/L`;
+    out.textContent = [
+      `${document.getElementById("tox-duration").value} h`,
+      pick("tox-exposure").toLowerCase(),
+      pick("tox-media").toLowerCase(),
+      threshold,
+    ].join(" · ");
   }
 
   let busy = false;
@@ -1126,8 +1262,10 @@ async function main() {
         selectedCas = cas;
         search.value = "";
         fillOptions("");
+        syncCommon();
         update();
       });
+      renderAdvancedSummary();
     } finally {
       busy = false;
     }
@@ -1152,6 +1290,15 @@ async function main() {
   });
   chemSelect.addEventListener("change", () => {
     if (chemSelect.value) selectedCas = chemSelect.value;
+    syncCommon();
+    update();
+  });
+  commonSelect.addEventListener("change", () => {
+    if (!commonSelect.value) return;
+    selectedCas = commonSelect.value;
+    search.value = "";
+    fillOptions("");
+    syncCommon();
     update();
   });
   search.addEventListener("input", () => {
@@ -1160,6 +1307,7 @@ async function main() {
     if (matches.length === 1 && matches[0].cas !== selectedCas) {
       selectedCas = matches[0].cas;
       fillOptions(search.value);
+      syncCommon();
     }
     update();
   });
